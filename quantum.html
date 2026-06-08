@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Gobbler Engine</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --board-bg: #1e293b;
+            --cell-bg: #334155;
+            --text-main: #f8fafc;
+            --p1-color: #f43f5e; /* Human - Pink/Red */
+            --p2-color: #38bdf8; /* Bot - Blue */
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { margin-bottom: 5px; color: var(--p2-color); }
+        .subtitle { font-size: 0.9rem; color: #94a3b8; margin-bottom: 30px; }
+
+        .game-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* Inventory Styling */
+        .inventory {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: var(--board-bg);
+            padding: 20px;
+            border-radius: 12px;
+            min-width: 100px;
+            align-items: center;
+        }
+        .inv-title { font-weight: bold; margin-bottom: 10px; }
+        
+        /* The Board */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 110px);
+            grid-template-rows: repeat(3, 110px);
+            gap: 10px;
+            background-color: var(--board-bg);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        
+        .cell {
+            background-color: var(--cell-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+        .cell:hover { background-color: #475569; }
+
+        /* Piece Sizes */
+        .piece {
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--bg-color);
+            position: absolute;
+            transition: all 0.2s;
+        }
+        .piece.size-3 { width: 80px; height: 80px; font-size: 2rem; z-index: 3; }
+        .piece.size-2 { width: 55px; height: 55px; font-size: 1.5rem; z-index: 2; }
+        .piece.size-1 { width: 30px; height: 30px; font-size: 1rem; z-index: 1; }
+
+        .piece.X { background-color: var(--p1-color); }
+        .piece.O { background-color: var(--p2-color); }
+        
+        /* Selection highlight */
+        .selected { border: 3px solid #fbbf24; box-shadow: 0 0 15px #fbbf24; }
+
+        .status-container { margin-top: 25px; text-align: center; }
+        #status { font-size: 1.5rem; font-weight: bold; margin-bottom: 10px; }
+        .metrics-box {
+            background: #022c22;
+            border: 1px solid #047857;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-family: monospace;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quantum Gobbler</h1>
+    <div class="subtitle">Depth-Limited Heuristic Search Engine</div>
+
+    <div class="game-container">
+        <div class="inventory" id="inv-X">
+            <div class="inv-title" style="color: var(--p1-color)">Your Pieces</div>
+            </div>
+
+        <div class="board" id="board">
+            </div>
+
+        <div class="inventory" id="inv-O">
+            <div class="inv-title" style="color: var(--p2-color)">Bot Pieces</div>
+            </div>
+    </div>
+
+    <div class="status-container">
+        <div id="status">Your Turn (X) - Select a piece to place</div>
+        <div class="metrics-box" id="metrics">Awaiting heuristic calculations...</div>
+    </div>
+
+    <script src="quantum.js"></script>
+</body>
+</html>

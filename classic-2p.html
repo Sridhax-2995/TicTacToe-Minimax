@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unbeatable Tic-Tac-Toe Engine</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --board-bg: #1e293b;
+            --cell-bg: #334155;
+            --text-main: #f8fafc;
+            --text-accent: #38bdf8;
+            --metric-color: #4ade80;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { margin-bottom: 5px; color: var(--text-accent); }
+        .subtitle { font-size: 0.9rem; color: #94a3b8; margin-bottom: 30px; }
+        
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            background-color: var(--board-bg);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .cell {
+            background-color: var(--cell-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .cell:hover { background-color: #475569; }
+        .cell:active { transform: scale(0.95); }
+        .cell.x { color: #f43f5e; }
+        .cell.o { color: #38bdf8; }
+        
+        .status-container { margin-top: 25px; text-align: center; }
+        #status { font-size: 1.5rem; font-weight: bold; margin-bottom: 10px; }
+        
+        /* The crucial metric display for your resume */
+        .metrics-box {
+            background: #022c22;
+            border: 1px solid #047857;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-family: monospace;
+            color: var(--metric-color);
+        }
+        
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: var(--text-accent);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <h1>Minimax Engine</h1>
+    <div class="subtitle">Optimized with Alpha-Beta Pruning</div>
+
+    <div class="board" id="board">
+        </div>
+
+    <div class="status-container">
+        <div id="status">Your Turn (X)</div>
+        <div class="metrics-box" id="metrics">Awaiting first move...</div>
+        <button onclick="resetGame()">Reset Game</button>
+    </div>
+
+    <script src="classic-2p.js"></script>
+</body>
+</html>

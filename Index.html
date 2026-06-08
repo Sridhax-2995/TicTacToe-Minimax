@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Engine Suite</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-accent: #38bdf8;
+            --card-bg: #1e293b;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { color: var(--text-accent); margin-bottom: 10px; }
+        .subtitle { color: #94a3b8; margin-bottom: 40px; }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 600px;
+        }
+        
+        .menu-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid #334155;
+            transition: transform 0.2s, border-color 0.2s;
+            text-align: center;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text-accent);
+        }
+        .menu-card h2 { margin: 0 0 10px 0; font-size: 1.4rem; color: #f43f5e; }
+        .menu-card p { margin: 0; font-size: 0.9rem; color: #cbd5e1; }
+        
+        .boss-stage {
+            grid-column: span 2;
+            border-color: #fbbf24;
+        }
+        .boss-stage h2 { color: #fbbf24; }
+    </style>
+</head>
+<body>
+    <h1>Game Engine Suite</h1>
+    <div class="subtitle">Select a module to evaluate</div>
+
+    <div class="menu-grid">
+        <a href="classic-2p.html" class="menu-card">
+            <h2>2-Player Local</h2>
+            <p>Standard rules. Play against a friend on the same screen.</p>
+        </a>
+        <a href="classic-easy.html" class="menu-card">
+            <h2>Bot (Medium)</h2>
+            <p>Rule-based Heuristic AI. Prioritizes winning strikes and blocking.</p>
+        </a>
+        <a href="classic-hard.html" class="menu-card">
+            <h2>Bot (Impossible)</h2>
+            <p>Minimax Engine with Alpha-Beta Pruning. Evaluates all terminal states.</p>
+        </a>
+        <a href="quantum.html" class="menu-card boss-stage">
+            <h2>Tic-Stack-Toe (V2)</h2>
+            <p>Depth-Limited Heuristic Engine. Exploding state-spaces & 3D stacking mechanics.</p>
+        </a>
+    </div>
+</body>
+</html>
